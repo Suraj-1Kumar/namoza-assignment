@@ -1,7 +1,7 @@
 # OrthoNow — Namoza Developer Assignment
 
-**Candidate:** Suraj [Your Last Name]  
-**Submission Date:** July 2026
+**Candidate:** Suraj Kumar 
+**Submission Date:** 02 July 2026
 
 ---
 
@@ -27,7 +27,7 @@
 
 1. Go to https://pages.github.com
 2. In this repo: Settings → Pages → Source: Deploy from branch → branch: main → /root
-3. Wait 2 minutes, then visit: `https://YOUR_USERNAME.github.io/orthonow-namoza-assignment/task2-landing-page.html`
+3. Wait 2 minutes, then visit: `https://suraj-1kumar.github.io/namoza-assignment/task2-landing-page.html`
 4. Go to https://pagespeed.web.dev → paste that URL → Run on Mobile
 
 ---
