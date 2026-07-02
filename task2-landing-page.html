@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Knee or Back Pain Consultation | OrthoNow</title>
+<meta name="description" content="Get an expert orthopaedic opinion for your knee or back pain. Book a consultation at OrthoNow, Bengaluru. No referral needed.">
+
+<!--
+  PERFORMANCE STRATEGY (targeting 90+ PageSpeed Mobile):
+  - Zero external requests: no Google Fonts, no CDN, no image files
+  - System font stack only (no font download = faster LCP)
+  - All CSS and JS are inlined (no render-blocking external files)
+  - Trust icon is inline SVG (0 bytes over network, no layout shift)
+  - Form card has reserved min-height to prevent CLS when swapping to thank-you state
+  - 16px minimum on inputs to prevent iOS auto-zoom (which causes layout reflow)
+-->
+
+<style>
+  /* ===== CSS VARIABLES — change brand colours here ===== */
+  :root {
+    --green: #0d6e5c;
+    --green-dark: #095143;
+    --orange: #f97316;
+    --bg: #f4f7f6;
+    --text: #1a2421;
+    --muted: #5b6a65;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    /* System font stack — renders immediately, zero download cost */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  /* ===== HERO / HEADER ===== */
+  .hero {
+    background: linear-gradient(150deg, var(--green) 0%, var(--green-dark) 100%);
+    color: #fff;
+    padding: 32px 20px 48px;
+    text-align: center;
+  }
+
+  /* Small pill badge above headline — draws eye first */
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: 0.3px;
+  }
+
+  /* clamp() scales headline between mobile (min) and desktop (max) without media queries */
+  h1 {
+    font-size: clamp(22px, 5.5vw, 30px);
+    line-height: 1.25;
+    margin: 0 0 12px;
+    font-weight: 800;
+  }
+
+  .subhead {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    margin: 0 auto;
+    max-width: 400px;
+  }
+
+  /* ===== MAIN CONTENT WRAPPER ===== */
+  main {
+    max-width: 520px;
+    margin: -24px auto 0; /* card overlaps hero — pulls attention to form */
+    padding: 0 16px 40px;
+  }
+
+  /* ===== FORM CARD ===== */
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 28px rgba(13,110,92,0.13);
+    padding: 24px 20px;
+    /* min-height reserved so swapping form → thank-you doesn't shift page layout (CLS) */
+    min-height: 370px;
+  }
+
+  .card h2 { font-size: 18px; margin: 0 0 4px; }
+  .card-sub { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+
+  /* ===== FORM FIELDS ===== */
+  .field { margin-bottom: 16px; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  /* 16px minimum font-size on inputs is CRITICAL — below 16px iOS Safari auto-zooms on focus
+     which causes a layout reflow and tanks the mobile UX score */
+  input[type="text"],
+  input[type="tel"] {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    border: 1.5px solid #d1d9d6;
+    border-radius: 8px;
+    background: #fafcfb;
+    color: var(--text);
+    transition: border-color 0.15s;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: var(--green);
+    background: #fff;
+  }
+
+  /* Error state — shown when field.invalid class is added by JS */
+  .err {
+    display: none;
+    color: #c2410c;
+    font-size: 12px;
+    margin-top: 5px;
+  }
+  .field.invalid input { border-color: #c2410c; }
+  .field.invalid .err { display: block; }
+
+  /* ===== CTA BUTTON ===== */
+  .cta {
+    width: 100%;
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 6px;
+    /* Remove tap flash on mobile */
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cta:active { transform: scale(0.98); }
+
+  .privacy {
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  /* ===== TRUST ELEMENT ===== */
+  .trust {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #eef5f2;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 20px;
+    font-size: 13px;
+  }
+  .trust svg { flex-shrink: 0; }
+
+  /* ===== THANK YOU STATE ===== */
+  .thankyou {
+    display: none;
+    text-align: center;
+    padding: 40px 10px;
+  }
+  .thankyou.visible { display: block; }
+  /* When card gets .success class, hide the form */
+  .card.success .form-wrap { display: none; }
+
+  .thankyou svg { margin-bottom: 16px; }
+  .thankyou h2 { margin-bottom: 8px; }
+  .thankyou p { color: var(--muted); font-size: 14px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 0 16px 24px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ===== DESKTOP ADJUSTMENT ===== */
+  @media (min-width: 600px) {
+    .hero { padding: 48px 20px 64px; }
+    .card { padding: 32px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO SECTION: headline + subheadline specific to the target audience -->
+<header class="hero">
+  <span class="badge">9 clinics across Bengaluru, Hyderabad & Chennai</span>
+  <h1>Knee or back pain slowing you down?<br>Get an expert opinion — this week.</h1>
+  <p class="subhead">Book a consultation with an OrthoNow orthopaedic specialist. No referral needed. Slots available within 48 hours.</p>
+</header>
+
+<main>
+  <div class="card" id="bookingCard">
+
+    <!-- FORM WRAP — hidden after successful submit -->
+    <div class="form-wrap">
+      <h2>Book your consultation</h2>
+      <p class="card-sub">Takes 20 seconds. Our team will call you to confirm your slot.</p>
+
+      <form id="consultForm" novalidate>
+
+        <div class="field" id="nameField">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name"
+                 placeholder="e.g. Arjun Sharma"
+                 autocomplete="name" required>
+          <span class="err">Please enter your name.</span>
+        </div>
+
+        <div class="field" id="phoneField">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone"
+                 placeholder="10-digit mobile number"
+                 autocomplete="tel"
+                 inputmode="numeric"
+                 maxlength="10" required>
+          <span class="err">Enter a valid 10-digit Indian mobile number.</span>
+        </div>
+
+        <button type="submit" class="cta">Book My Consultation →</button>
+        <p class="privacy">We will call you within a few hours. No spam, ever.</p>
+
+      </form>
+
+      <!-- TRUST ELEMENT: inline SVG icon + patient stats — zero HTTP requests -->
+      <div class="trust">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="11" fill="#0d6e5c"/>
+          <path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <strong>50,000+ patients treated</strong> across 9 OrthoNow clinics.
+          Rated <strong>4.7★</strong> by patients in Bengaluru.
+        </div>
+      </div>
+    </div>
+
+    <!-- THANK YOU STATE — hidden by default, shown after successful submit -->
+    <div class="thankyou" id="thankYou">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="11" fill="#0d6e5c"/>
+        <path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2>Thank you, <span id="confirmedName"></span>!</h2>
+      <p>Our care team will call <strong id="confirmedPhone"></strong> shortly to confirm your appointment time and clinic.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>© 2026 OrthoNow. Developer assignment submission — Suraj [Last Name]</footer>
+
+<script>
+  // ============================================================
+  // Initialise dataLayer array BEFORE GTM container would load.
+  // GTM appends to this array — if it doesn't exist yet, GTM
+  // creates it. We create it defensively here so our push below
+  // always has an array to land in, even without a real GTM setup.
+  // ============================================================
+  window.dataLayer = window.dataLayer || [];
+
+  document.addEventListener('DOMContentLoaded', function () {
+
+    // Grab references to DOM elements we'll need
+    var form       = document.getElementById('consultForm');
+    var nameInput  = document.getElementById('name');
+    var phoneInput = document.getElementById('phone');
+    var nameField  = document.getElementById('nameField');
+    var phoneField = document.getElementById('phoneField');
+    var card       = document.getElementById('bookingCard');
+    var thankYou   = document.getElementById('thankYou');
+
+    // -------------------------------------------------------
+    // PHONE INPUT GUARDRAIL
+    // Strip any non-digit character as the user types.
+    // Prevents "9876 543210" or "+91..." entering the field,
+    // which would fail our 10-digit validation check below.
+    // -------------------------------------------------------
+    phoneInput.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 10);
+    });
+
+    // -------------------------------------------------------
+    // VALIDATION FUNCTION
+    // Returns true only if both fields are valid.
+    // Adds/removes the .invalid CSS class on each field wrap
+    // so the red border + error message appear/disappear.
+    // -------------------------------------------------------
+    function validate() {
+      var valid = true;
+
+      // Name: must have at least 2 characters after trimming spaces
+      var nameOk = nameInput.value.trim().length >= 2;
+      nameField.classList.toggle('invalid', !nameOk);
+      if (!nameOk) valid = false;
+
+      // Phone: must be exactly 10 digits, starting with 6, 7, 8, or 9
+      // (Indian mobile numbers start with 6-9, e.g. 9876543210)
+      var phoneOk = /^[6-9]\d{9}$/.test(phoneInput.value.trim());
+      phoneField.classList.toggle('invalid', !phoneOk);
+      if (!phoneOk) valid = false;
+
+      return valid;
+    }
+
+    // -------------------------------------------------------
+    // FORM SUBMIT HANDLER
+    // The most important function in this file.
+    // Three things happen here in order:
+    //   1. Prevent the browser's default form submit (no page reload)
+    //   2. Validate — if invalid, stop here (no dataLayer push)
+    //   3. Fire the dataLayer push ONLY on a real, valid submit
+    //   4. Swap the form out for the thank-you message
+    // -------------------------------------------------------
+    form.addEventListener('submit', function (e) {
+
+      // Step 1: stop the browser from reloading the page
+      e.preventDefault();
+
+      // Step 2: run validation — exit early if fields are wrong
+      if (!validate()) {
+        return; // dataLayer push does NOT fire on invalid submits
+      }
+
+      var name  = nameInput.value.trim();
+      var phone = phoneInput.value.trim();
+
+      // Step 3: fire the GTM dataLayer push
+      // This is what GTM listens to — the Custom Event trigger in GTM
+      // fires when it sees event = 'consultation_form_submitted'.
+      // Parameters after 'event' are passed to GA4 as event parameters.
+      window.dataLayer.push({
+        event: 'consultation_form_submitted',    // GTM Custom Event trigger listens for this
+        form_id: 'consult_landing_page_form',    // identifies which form (useful if multiple forms exist)
+        lead_source: 'Google Ads - Consultation Landing Page', // matches HubSpot source field
+        clinic_preference: 'Not specified'       // this form doesn't ask clinic yet
+        // NOTE: we do NOT push the phone number here — dataLayer data can be read
+        // by any tag in GTM including third-party pixels. Phone = PII. Don't expose it.
+      });
+
+      // Log to console for demo purposes (remove in production)
+      console.log('--- dataLayer push fired ---');
+      console.log(window.dataLayer[window.dataLayer.length - 1]);
+
+      // Step 4: swap form → thank-you state without page reload
+      // We show the user's name and phone in the confirmation message.
+      // Format phone as +91 XXXXX XXXXX for readability.
+      document.getElementById('confirmedName').textContent  = name;
+      document.getElementById('confirmedPhone').textContent =
+        '+91 ' + phone.slice(0, 5) + ' ' + phone.slice(5);
+
+      // Add .success to card → CSS hides .form-wrap
+      card.classList.add('success');
+      // Show the thank-you div
+      thankYou.classList.add('visible');
+
+    }); // end submit handler
+
+  }); // end DOMContentLoaded
+</script>
+
+</body>
+</html>
